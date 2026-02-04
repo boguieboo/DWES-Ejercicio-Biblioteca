@@ -1,0 +1,12 @@
+{% extends 'publicaciones/base.html'%}
+
+{% block content %}
+    <h2>Lista de Publicaciones</h2>
+    <ul>
+        {% for publicacion in publicaciones %}
+            <li>{{ publicacion.titulo }} - {{ publicacion.get_tipo_display }}</li>
+        {% empty %}
+            <li>No hay publicaciones disponibles.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

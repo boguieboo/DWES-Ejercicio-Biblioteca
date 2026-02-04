@@ -38,3 +38,16 @@ class Publicacion(models.Model):
 
     def __str__(self):
         return f"{self.titulo} - {self.ISBN}"
+
+class Libro(Publicacion):
+    numero_paginas = models.IntegerField()              
+    genero = models.CharField(max_length=100)
+    def __str__(self):
+        return f"Libro: {self.titulo} - {self.ISBN}"
+    
+class Articulo(Publicacion):
+    revista = models.CharField(max_length=200)
+    numero_revista = models.IntegerField()
+    def __str__(self):
+        return f"Articulo: {self.titulo} - {self.ISBN}" 
+
